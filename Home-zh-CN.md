@@ -1,0 +1,35 @@
+<img src="https://raw.githubusercontent.com/ANetResearch/ANet-Relay/main/docs/media/readme/banner.jpg" alt="ANet Relay" width="100%" />
+
+# ANet Relay 中文指南
+
+ANet Relay 是面向局域网小型无人机编队的桌面地面站，为“人与 Agent 一起飞”的团队而设计。操作员可以随时用手柄或键盘接管任意一架飞机，其余飞机由 Agent、大模型和机载程序驾驶；操作员松手后，控制权交回原来的 Agent。内置的刚体仿真、碰撞体积、局域网竞技场和排行榜，让整个流程无需硬件即可运行。
+
+当前版本：**0.5.0** · [下载](https://github.com/ANetResearch/ANet-Relay/releases/latest) · [更新日志](https://github.com/ANetResearch/ANet-Relay/blob/main/CHANGELOG.md) · [English](Home)
+
+## 快速开始
+
+1. 启动 ANet Relay，点击机队栏底部的 **添加模拟机**。
+2. 按 **P** 接管（DualSense 长按 Options），在检查器 **控制** 页解锁，**R** 加油门，**W A S D** 飞行，再按 **P** 释放。
+3. 打开 **Copilot**（`Ctrl+J` / `⌘J`），在 **设置 → Copilot** 填好接口与密钥，然后说：
+
+   > 开一场 6 机混战，4 架开火、2 架撞击。
+
+## 0.5.0 要点
+
+| 能力 | 说明 |
+|---|---|
+| 六自由度旋翼物理 | 刚体 + 四旋翼，参照 Gazebo MulticopterMotorModel（转速一阶滞后、推力 `k_f ω²`、反扭矩、旋翼阻力、滚转力矩）；模拟飞控为角度环 → 角速度环 → 混控 |
+| 碰撞体积 | 飞机为 0.15 m 球体，圆环为 0.03 m 管径实体圆环；250 Hz 扫掠检测；相对速度 ≥ 2 m/s 双方坠毁，低于则弹开 |
+| 狗斗场景 | 一句话或一次调用开局：开火手跑 `hunter_medium`，撞击手跑 `rammer`，全部只用摇杆级控制 |
+| 局域网排行榜 | 击落、存活时长、命中率、撞击四个榜单；比赛在所有终端同步开始与结束；跨机碰撞由双方核验 |
+| 体素特效 | 亮红体素曳光弹（落地消失）、白热核心 → 红 → 灰的爆炸、碰撞火花、地面尘环、近距离镜头震动 |
+
+## 中文文档
+
+- [Agent API（中文）](https://github.com/ANetResearch/ANet-Relay/blob/main/docs/agent-api.zh-CN.md)
+- [机载程序（中文）](https://github.com/ANetResearch/ANet-Relay/blob/main/docs/programs.zh-CN.md)
+- [仿真说明与 PX4 / ArduPilot SITL 接入（中文）](https://github.com/ANetResearch/ANet-Relay/blob/main/docs/simulation.zh-CN.md)
+- [硬件指南](https://github.com/ANetResearch/ANet-Relay/blob/main/docs/hardware.zh-CN.md) · [飞行调参指南](https://github.com/ANetResearch/ANet-Relay/blob/main/docs/flight-tuning.zh-CN.md)
+- [设计文档](https://github.com/ANetResearch/ANet-Relay/tree/main/docs/design)
+
+其余 Wiki 页面为英文，覆盖安装、操控、真机接入、仿真物理、碰撞、竞技场、狗斗与排行榜、机载程序、Lab、Agent API、MCP、Copilot、排障与常见问题。
