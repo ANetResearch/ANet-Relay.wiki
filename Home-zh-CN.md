@@ -4,7 +4,7 @@
 
 ANet Relay 是面向局域网小型无人机编队的桌面地面站，为“人与 Agent 一起飞”的团队而设计。操作员可以随时用手柄或键盘接管任意一架飞机，其余飞机由 Agent、大模型和机载程序驾驶；操作员松手后，控制权交回原来的 Agent。内置的刚体仿真、碰撞体积、局域网竞技场和排行榜，让整个流程无需硬件即可运行。
 
-当前版本：**0.5.0** · [下载](https://github.com/ANetResearch/ANet-Relay/releases/latest) · [更新日志](https://github.com/ANetResearch/ANet-Relay/blob/main/CHANGELOG.md) · [English](Home)
+当前版本：**0.5.1** · [下载](https://github.com/ANetResearch/ANet-Relay/releases/latest) · [更新日志](https://github.com/ANetResearch/ANet-Relay/blob/main/CHANGELOG.md) · [English](Home)
 
 ## 快速开始
 
@@ -13,6 +13,14 @@ ANet Relay 是面向局域网小型无人机编队的桌面地面站，为“人
 3. 打开 **Copilot**（`Ctrl+J` / `⌘J`），在 **设置 → Copilot** 填好接口与密钥，然后说：
 
    > 开一场 6 机混战，4 架开火、2 架撞击。
+
+## 0.5.1 要点
+
+| 能力 | 说明 |
+|---|---|
+| Copilot 运行轨迹 | 每条消息下方一架红色像素飞机，运行时显示阶段与计时；点开查看每次模型调用的思考、回复、tokens 与结束原因，以及每个工具的参数与结果 |
+| 推理模型 | 设置 → Copilot 新增“思考”与“最大输出 tokens”（缺省 16384）；DeepSeek V4 等模型不再因思考耗尽输出而无声结束 |
+| 自定义对抗 | `entrants` 逐机设定角色（含不开火的 `pilot`）、程序、队伍与位置源；新内置程序 `figure8_evader` |
 
 ## 0.5.0 要点
 

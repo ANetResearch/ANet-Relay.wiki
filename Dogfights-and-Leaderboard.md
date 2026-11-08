@@ -16,6 +16,7 @@ Relay takes free simulators and adds the rest, places them on spawn points 3 m i
 |---|---|---|
 | Gunner | `hunter_medium` | Pursues, leads the target and fires in bursts; side-steps an aircraft coming straight at it |
 | Rammer | `rammer` | Proportional-navigation pursuit of the nearest enemy, weaves across the line of sight on the way in, full push at close range, recovers after the contact; never fires |
+| Pilot | none: name a program | Flies its own program and never fires, for example `figure8_evader` |
 
 ## Settings
 
@@ -31,6 +32,21 @@ Relay takes free simulators and adds the rest, places them on spawn points 3 m i
 | `duration_s` | 30–1800 | 180 |
 | `respawn` | on or off | on (5 s) |
 | `seed` | any integer | random |
+| `entrants` | 2–8 entries, one per aircraft | none; replaces `aircraft`, `roles` and `teams` |
+
+## Custom fights
+
+`entrants` describes each aircraft on its own: `role` (`gunner`, `rammer` or `pilot`), `program`, `team` (default: its own id), `position` (`none`, `uwb` or `gps`; `gps` gives the program `obs.pos` and `obs.vel`), `params` and `label`. Aircraft on the same team ignore each other. For example, a figure-eight evader with global position against a rammer and a gunner that only see it:
+
+```json
+{"entrants": [
+  {"role": "pilot", "program": "figure8_evader", "team": "A", "position": "gps", "label": "A"},
+  {"role": "rammer", "team": "B"},
+  {"role": "gunner", "team": "B"}
+]}
+```
+
+Copilot builds this from a sentence. Deploying a program by hand takes `team` as well (`POST /vehicles/{id}/program`).
 
 You can possess any aircraft at any time: its program pauses and resumes on release. An emergency stop is final for that aircraft. At the end the programs stop, airborne aircraft land, claims are released and the final standings stay on the leaderboard. Off the LAN the dogfight runs in **practice mode** (arena rules, no socket); on the LAN it joins or starts a match on every 0.5 terminal. Real aircraft are refused.
 

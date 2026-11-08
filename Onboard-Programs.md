@@ -46,6 +46,7 @@ Attitude and body rates, body acceleration, barometric height and climb rate, po
 | `patrol` | Timed-turn patrol without a position source |
 | `hunter_easy`, `hunter_medium`, `hunter_hard` | Arena hunters: search, approach, fire, evade, dodge a head-on run |
 | `rammer` | Climb, search, pursue with proportional navigation while weaving across the line of sight, ram, recover; never fires |
+| `figure8_evader` | Figure eight around the arena centre on a position source with a weaving height; dodges sideways and changes height when an aircraft of another team closes in; never fires |
 
 Examples are read only; **Duplicate** makes an editable copy.
 
