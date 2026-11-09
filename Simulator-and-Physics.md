@@ -36,6 +36,13 @@ With hover assist off, simulators carry assembly defects, as presets `ideal`, `t
 
 The values never appear in a program's observation: they show in flight, as they would on a real airframe.
 
+By default these defects rest while hover assist is on. Switch on **Also with altitude hold** in **Overview → Airframe** (`with_assist`) and they act in altitude hold too: the height holds while the airframe tilts and drifts the way a real one does. **Random level error per arming** (`arm_bias_deg`, up to 3°) draws a new level error at every arming, like a gyro bias that changes from flight to flight; the panel shows this flight's error. To tune a timeline for a real aircraft:
+
+1. Give a simulator a level error or a CG offset and switch on Also with altitude hold.
+2. Fly the timeline and watch which way the simulator drifts.
+3. Cancel the drift with the timeline's trim.
+4. Fly the same `.ars` file on the real aircraft.
+
 ## Speed
 
 The headless evaluator steps the same simulator without sockets or a window: about 13x real time with one aircraft, 5–6x with two and 3.5–4x with four on a typical desktop.

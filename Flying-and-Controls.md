@@ -40,6 +40,29 @@ Open the inspector's **Control** tab while possessing an aircraft. **Flight acti
 
 Without a position source the sequence flies on the throttle stick in altitude hold. The **Throttle** panel under the steps sets the two sticks it uses: **Climb** (default 72 %) lifts the aircraft off and climbs, **Hold** (default 50 %) holds the height. Raise Climb when the aircraft does not lift off and Hold when it sinks while hovering; a change applies at once, also while the sequence flies. While the aircraft is armed the panel shows the height, climb rate, throttle stick and motor output.
 
+## Timeline sequences
+
+**Control → Timeline sequence → Open timeline** opens a dock under the stage. You can also open it from the command palette, or from **Records → Open as sequence** for a past flight. A timeline is four tracks, throttle, pitch, roll and yaw, each a row of blocks: a block is one operation, for example "throttle 0.75 for 2.5 s" or "pitch −0.06 for 3 s".
+
+- **Both sticks at a glance.** The strip above the time axis draws the left and right stick at every moment a stick changes; click a pair to jump there. The two stick pads at the top of the side panel show both sticks at the cursor (the playhead while flying): drag a stick to set both sticks from that moment on, and the blocks under the cursor split there. The pads follow your stick mode in **Settings → Controllers** (Mode 2: throttle on the left).
+- **Change a block.**
+  - Drag it up or down to change its stick; hold Shift for fine steps.
+  - Drag its right edge to change how long it lasts; later blocks move with it.
+  - Drag its left edge to move only its start.
+  - Double-click a block to split it.
+- **Keys.** With a block selected:
+  - Up and Down change the stick by 0.01 (Shift: 0.05).
+  - Left and Right change the length by 0.1 s (Shift: 0.5 s).
+  - S splits the block at the cursor, Delete removes it, and Ctrl or ⌘ + Z undoes.
+- **Block panel.** Holds the block's name, the exact stick and duration, whether it holds or ramps to the next block, and Split, Insert after and Remove.
+- **Trim.** Pitch, roll, yaw and throttle offsets are added to every frame and apply in flight as soon as you let go. If the aircraft drifts forward, move Pitch below zero instead of editing the tracks.
+- **Fly sequence.** Switches the mode, arms on the ground (a real aircraft asks for ARM) and plays; a red playhead follows the flight. **Fly from cursor** starts part-way. Edits to blocks not yet flown take effect at once. **Stop sequence** never cuts the motors: in the air, altitude hold hands over to a hover and stabilize keeps the throttle of that moment. In the dock, Esc first clears the selected block; with nothing selected it stops the aircraft as everywhere else.
+- **Record.** Fly by hand with the gamepad or keyboard; the sticks become blocks you can then edit.
+- **Takeoff template.** Spool, climb, hover, descend and settle, each a named block: to change the take-off throttle, select Climb and type a value.
+- **Files.** **Export** saves an `.ars` file (ANet Relay Sequence), **Import** opens one. The same file flies a simulator and a real aircraft.
+
+The `.ars` format is described in the [Agent API](Agent-API) and in [design 10](https://github.com/ANetResearch/ANet-Relay/blob/main/docs/design/10-v053.zh-CN.md).
+
 ## Ring course
 
 <img src="https://raw.githubusercontent.com/ANetResearch/ANet-Relay/main/docs/media/course.png" alt="Chase camera approaching ring 3 of the cage loop" width="100%" />

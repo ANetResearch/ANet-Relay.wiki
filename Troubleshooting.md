@@ -17,6 +17,8 @@
 | A SITL aircraft on the same computer does not appear | Start Relay with `RELAY_ALLOW_LOOPBACK=1`; see [PX4 and ArduPilot SITL](PX4-and-ArduPilot-SITL) |
 | Preflight reports that MAVLink input is not allowed | PX4: `COM_RC_IN_MODE` 1 to 3. ArduPilot: `MAV_GCS_SYSID` / `SYSID_MYGCS` and `RC_OVERRIDE_TIME` |
 | Unsteady after take-off | Most often STABILIZE: fly altitude hold. Watch **Flight health** in the inspector; run `hover_tune` from [Bench Procedures](Bench-Procedures) |
+| Arming fails with "No manual control input" or "Throttle below failsafe" | The autopilot sees no pilot input. Relay 0.5.3 sends centred zero-throttle sticks before every arm; update, or possess the aircraft before arming |
+| Hovers but drifts steadily one way | A level error or gyro bias: fly a [timeline](Flying-and-Controls#timeline-sequences) and cancel the drift with its trim |
 | Sticks feel reversed | Check stick directions with the propellers removed; per-axis inversion is in **Settings → Controllers** |
 
 ## Agents and programs

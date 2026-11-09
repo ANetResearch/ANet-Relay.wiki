@@ -4,7 +4,7 @@
 
 ANet Relay 是面向局域网小型无人机编队的桌面地面站，为“人与 Agent 一起飞”的团队而设计。操作员可以随时用手柄或键盘接管任意一架飞机，其余飞机由 Agent、大模型和机载程序驾驶；操作员松手后，控制权交回原来的 Agent。内置的刚体仿真、碰撞体积、局域网竞技场和排行榜，让整个流程无需硬件即可运行。
 
-当前版本：**0.5.1** · [下载](https://github.com/ANetResearch/ANet-Relay/releases/latest) · [更新日志](https://github.com/ANetResearch/ANet-Relay/blob/main/CHANGELOG.md) · [English](Home)
+当前版本：**0.5.3** · [下载](https://github.com/ANetResearch/ANet-Relay/releases/latest) · [更新日志](https://github.com/ANetResearch/ANet-Relay/blob/main/CHANGELOG.md) · [English](Home)
 
 ## 快速开始
 
@@ -13,6 +13,14 @@ ANet Relay 是面向局域网小型无人机编队的桌面地面站，为“人
 3. 打开 **Copilot**（`Ctrl+J` / `⌘J`），在 **设置 → Copilot** 填好接口与密钥，然后说：
 
    > 开一场 6 机混战，4 架开火、2 架撞击。
+
+## 0.5.3 要点
+
+| 能力 | 说明 |
+|---|---|
+| 时间轴序列 | 控制页“时间轴序列”在舞台下方打开时间轴：油门、俯仰、横滚、偏航四条轨道，由操作块组成；最上方一行画出每个变化时刻两个摇杆的位置，侧栏两个摇杆面板可直接拖动设置光标处的杆位。上下拖动改杆量，拖右边缘改时长，方向键微调；全局微调在飞行中实时生效；可录制手柄飞行；以 `.ars` 文件导入导出，真机与模拟机通用 |
+| 模拟机重心与水平误差 | 机体新增“定高下同样生效”与“每次解锁的随机水平误差”：定高时模拟机也会像真机一样倾斜和漂移，可先在模拟中调好时间轴再上真机 |
+| 真机解锁修复 | 飞控只有看到飞手输入才会在 STABILIZE / ALT_HOLD 下解锁；程序上锁期间改为发送零油门杆量，`POST /arm` 在无杆量时先补发，实验室部署因此可以解锁真机 |
 
 ## 0.5.2 要点
 

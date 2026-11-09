@@ -25,6 +25,8 @@ Relay also checks stick directions (do this with the propellers removed), propel
 
 The most common cause of an unsteady hover is flying in **STABILIZE**, where throttle goes straight to the motors. Relay moves an aircraft it possesses on the ground from STABILIZE to altitude hold when it has a barometer. While hovering, watch **Overview → Flight health** in the inspector: attitude oscillation, hands-off lean, yaw drift, altitude hold, hover throttle, motor balance, vibration, battery sag, link and stick stream, each with a likely cause and fix. See the [flight tuning guide (Chinese)](https://github.com/ANetResearch/ANet-Relay/blob/main/docs/flight-tuning.zh-CN.md) and [Bench Procedures](Bench-Procedures).
 
+**Drift without a position sensor.** In altitude hold the autopilot holds the height, not the position: an aircraft with a level error or a gyro bias leans and slides off even with centred sticks. Without optical flow, a rangefinder or another position source, cancel it with a [timeline](Flying-and-Controls#timeline-sequences) and its trim, tuned first on a simulator with the same kind of error.
+
 ## Agents on real aircraft
 
 Agents use the same calls as on simulators. Real aircraft additionally need the operator's preflight steps and `confirm: "ARM"`. Onboard programs run on a real aircraft only after the operator turns on **Allow programs on this aircraft** in the inspector (confirm word `PROGRAM`, reset on every connection). Copilot shows an approval card before every motion command and device write on a real aircraft. Real aircraft never join the arena, matches, dogfights or remote collisions.

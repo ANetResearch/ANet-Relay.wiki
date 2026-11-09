@@ -53,3 +53,5 @@ Every motion command and device write on a real aircraft (take-off, move, land, 
 
 Copilot can run the whole loop: write or copy a program (`takeoff_hover_land` is the plain take-off, hover and land), run its unit tests, deploy it with `arm` on a simulator, read the height, climb rate and motor output, retune its parameters live and deploy a new revision in the air. At the `full` flight level it also flies sequences with `tuning {climb, hover}` and retunes a flying sequence with `relay_plan_tune`. Ask for example: "Copy takeoff_hover_land, fly it to 2 m on sim-1 and raise hover until it holds height."
 
+Timelines work the same way: `relay_timeline_run` flies an `.ars` timeline and reports its progress, `relay_timeline_edit` changes its trim or blocks in flight, `relay_timeline_record` turns a flight into a timeline and `airframe_set {params: {level_trim_deg, with_assist: true}}` gives a simulator the drift of the real aircraft. Ask for example: "Give sim-1 a 2° roll error in altitude hold, fly the take-off timeline and trim out the drift."
+
