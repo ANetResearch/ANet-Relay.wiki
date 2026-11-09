@@ -43,6 +43,7 @@ Attitude and body rates, body acceleration, barometric height and climb rate, po
 |---|---|
 | `hover_trim` | Hover with an integrator that learns the hover throttle |
 | `liftoff` | Take-off by throttle search |
+| `takeoff_hover_land` | Take off to `target_alt`, hover `hold_s` seconds, land at `descent` m/s and disarm; every throttle value is a parameter to tune while it flies, and with `learn` on it finds the hover throttle itself |
 | `patrol` | Timed-turn patrol without a position source |
 | `hunter_easy`, `hunter_medium`, `hunter_hard` | Arena hunters: search, approach, fire, evade, dodge a head-on run |
 | `rammer` | Climb, search, pursue with proportional navigation while weaving across the line of sight, ram, recover; never fires |
@@ -52,6 +53,9 @@ Examples are read only; **Duplicate** makes an editable copy.
 
 ## Deploying and safety
 
+- **Arm and start** on the Lab's Run tab (on by default) arms the aircraft in STABILIZE once the program is in place, so it flies at once; a real aircraft asks for the word ARM. Stopping the program on the ground disarms it again. Without it the program waits until the aircraft is armed: a program only outputs sticks and never arms by itself.
+- While it flies, the **Params** tab tunes it live, and saving and deploying a new revision takes over in the air without landing.
+- `ctx.disarm()` disarms after the landing; Relay refuses it in the air.
 - A deployed program flies as `PROGRAM · <name> · <state>` on the stage and in the fleet.
 - Possession pauses it at once; releasing does not resume it. Emergency stop, link loss and a crash stop it. The 0.8 s stick timeout applies.
 - Each frame has a 2 ms soft budget; a frame that misses 15 ms outputs safe sticks; 25 faults or 3 missed frames in a row end the program as `faulted`. A host past 512 MB is ended.

@@ -37,6 +37,19 @@ Click it to open the run trace:
 
 The key is stored encrypted in the app data folder (`copilot-secrets.json`, AES-256-GCM with a per-installation key, readable only by your user account) and never returns to the interface. The system keychain is an opt-in setting; Relay never asks for your login password. The endpoint receives only the conversation and tool results.
 
+## Copying and formatting
+
+Replies render Markdown: headings, nested and task lists, tables with column alignment (they scroll sideways when wide), code blocks, quotes and links, which open in the system browser. Select any text in the conversation and copy it; right-click in any Relay window for Cut, Copy, Paste and Select All. Each reply has a copy button for its Markdown, tables copy as tab-separated text and code blocks copy their code.
+
 ## Approvals
 
 Every motion command and device write on a real aircraft (take-off, move, land, plans, re-fly, motor tests, calibration, arming, deploying a program and others) shows an approval card; nothing is sent until the operator approves, and 120 s without an answer counts as declined. Writing and testing programs needs no approval. Possession and stop work on Copilot exactly as on any agent.
+
+### Allow all
+
+**Allow all** on an approval card (or **Settings → Copilot → Allow all**) approves that command and every later one on real aircraft without asking. The chat still records each one as approved automatically, and a red **Allow all** badge stays in the Copilot title bar while it is on; click it to turn it off. Relay's own gates do not change: preflight, **Allow programs on this aircraft**, possession and emergency stop.
+
+## Testing a program or a sequence with Copilot
+
+Copilot can run the whole loop: write or copy a program (`takeoff_hover_land` is the plain take-off, hover and land), run its unit tests, deploy it with `arm` on a simulator, read the height, climb rate and motor output, retune its parameters live and deploy a new revision in the air. At the `full` flight level it also flies sequences with `tuning {climb, hover}` and retunes a flying sequence with `relay_plan_tune`. Ask for example: "Copy takeoff_hover_land, fly it to 2 m on sim-1 and raise hover until it holds height."
+

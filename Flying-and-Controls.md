@@ -38,6 +38,8 @@ Three feel presets, **Gentle**, **Standard** and **Sport**, scale tilt, yaw and 
 
 Open the inspector's **Control** tab while possessing an aircraft. **Flight actions** take off to a set height, hover, move by a step, turn and land. **Sequence** holds an editable list of steps (for example take off 1 m, hover 3 s, forward 1 m, back 1 m, turn 45°, land) and flies it in one go; any stick movement takes over and ends it. Without a local position source, moves are timed tilts whose distance is an estimate.
 
+Without a position source the sequence flies on the throttle stick in altitude hold. The **Throttle** panel under the steps sets the two sticks it uses: **Climb** (default 72 %) lifts the aircraft off and climbs, **Hold** (default 50 %) holds the height. Raise Climb when the aircraft does not lift off and Hold when it sinks while hovering; a change applies at once, also while the sequence flies. While the aircraft is armed the panel shows the height, climb rate, throttle stick and motor output.
+
 ## Ring course
 
 <img src="https://raw.githubusercontent.com/ANetResearch/ANet-Relay/main/docs/media/course.png" alt="Chase camera approaching ring 3 of the cage loop" width="100%" />

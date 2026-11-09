@@ -4,7 +4,7 @@
 
 ANet Relay is a desktop ground control station for small drone fleets on a local Wi-Fi network, built for teams in which people and agents fly together. An operator can possess any aircraft with a gamepad or the keyboard while agents, language models and onboard programs fly the rest. When the operator lets go, control is relayed back. A built-in rigid-body simulator, collision volumes, a LAN arena and a leaderboard make the whole loop available without hardware.
 
-Current release: **0.5.1** · [Download](https://github.com/ANetResearch/ANet-Relay/releases/latest) · [Changelog](https://github.com/ANetResearch/ANet-Relay/blob/main/CHANGELOG.md) · [简体中文](Home-zh-CN)
+Current release: **0.5.2** · [Download](https://github.com/ANetResearch/ANet-Relay/releases/latest) · [Changelog](https://github.com/ANetResearch/ANet-Relay/blob/main/CHANGELOG.md) · [简体中文](Home-zh-CN)
 
 ## Start here
 
