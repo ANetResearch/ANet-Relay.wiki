@@ -56,6 +56,7 @@ Without a position source the sequence flies on the throttle stick in altitude h
   - S splits the block at the cursor, Delete removes it, and Ctrl or ⌘ + Z undoes.
 - **Block panel.** Holds the block's name, the exact stick and duration, whether it holds or ramps to the next block, and Split, Insert after and Remove.
 - **Trim.** Pitch, roll, yaw and throttle offsets are added to every frame and apply in flight as soon as you let go. If the aircraft drifts forward, move Pitch below zero instead of editing the tracks.
+- **Modes.** Stabilize, altitude hold, position hold and (since 0.5.4) **Acro**, where the sticks set body rates and the aircraft can flip. While waiting to arm the throttle is 0 on ArduPilot (4.6 and later refuse to arm otherwise) and 50 % on PX4 in the hold modes.
 - **Fly sequence.** Switches the mode, arms on the ground (a real aircraft asks for ARM) and plays; a red playhead follows the flight. **Fly from cursor** starts part-way. Edits to blocks not yet flown take effect at once. **Stop sequence** never cuts the motors: in the air, altitude hold hands over to a hover and stabilize keeps the throttle of that moment. In the dock, Esc first clears the selected block; with nothing selected it stops the aircraft as everywhere else.
 - **Record.** Fly by hand with the gamepad or keyboard; the sticks become blocks you can then edit.
 - **Takeoff template.** Spool, climb, hover, descend and settle, each a named block: to change the take-off throttle, select Climb and type a value.

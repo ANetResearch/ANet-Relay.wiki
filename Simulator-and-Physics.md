@@ -17,6 +17,19 @@ Relay runs up to 8 simulated aircraft in the desktop app. Each behaves like an A
 
 A test checks the rotor model against an independent re-implementation of Gazebo's equations. Rotor speed, thrust and torques agree exactly; rotor drag agrees to well under 1 %.
 
+## Frames, ground contact and acro (0.5.4)
+
+- **Frames.** Presets `micro-120` (the model above, the default), `small-250` and `large-450`, with adjustable mass,
+  wheelbase, propeller and battery. Inertia and thrust follow the frame.
+- **Ground contact.** Contact points at the feet, propeller tips and top of the body push back with spring, damping and
+  friction. A normal landing stays upright; a crash (more than 2.5 m/s down, 3 m/s sideways or 60° of tilt) stops the
+  motors and the body bounces, rolls and comes to rest in its final attitude, which the stage shows. **Reset
+  simulator** (inspector, fleet card menu, command palette, the prompt over a crashed simulator, or holding Circle on
+  the gamepad) brings it back upright.
+- **Acro.** The sticks set body rates (ArduPilot `ACRO_RP_RATE` 360 °/s, PX4 `MC_ACRO_R_MAX` 720 °/s), throttle passes
+  through, and there is no self-levelling or tilt limit: the simulator flips, rolls and flies inverted. Timelines take
+  the mode **Acro**. The stage interpolates attitude with quaternions, so flips draw without jumps.
+
 ## Hover assist
 
 Each simulator has a hover-assist switch (`H` or Triangle while flying it). With hover assist **on**, it holds height and position. With it **off**, it flies like a racing quad without a barometer or position source: the attitude still self-levels, but throttle is thrust, the hover point rises as the battery sags, and altitude and position hold modes are refused. The switch works in flight without a thrust jump.
@@ -49,4 +62,4 @@ The headless evaluator steps the same simulator without sockets or a window: abo
 
 ## What it is not
 
-There are no camera or lidar images, and the flight-control firmware is a model of the autopilot, not the firmware itself. To test real firmware, connect [PX4 or ArduPilot SITL](PX4-and-ArduPilot-SITL). For vision or high-fidelity aerodynamics, see [Simulators Compared](Simulators-Compared).
+There are no camera or lidar images, and the fast simulator's flight control is a model of the autopilot, not the firmware itself. To fly the real firmware, start a [firmware twin](Firmware-Twins-and-HITL) or connect your own [PX4 or ArduPilot SITL](PX4-and-ArduPilot-SITL). For vision or high-fidelity aerodynamics, see [Simulators Compared](Simulators-Compared).

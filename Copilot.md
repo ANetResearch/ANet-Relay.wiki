@@ -47,7 +47,7 @@ Every motion command and device write on a real aircraft (take-off, move, land, 
 
 ### Allow all
 
-**Allow all** on an approval card (or **Settings → Copilot → Allow all**) approves that command and every later one on real aircraft without asking. The chat still records each one as approved automatically, and a red **Allow all** badge stays in the Copilot title bar while it is on; click it to turn it off. Relay's own gates do not change: preflight, **Allow programs on this aircraft**, possession and emergency stop.
+**Allow all** on an approval card (or **Settings → Copilot → Allow all**) approves that command and every later one on real aircraft without asking. The chat still records each one as approved automatically, and a red **Allow all** badge stays in the Copilot title bar while it is on; click it to turn it off. Relay's own gates do not change: preflight, **Allow programs on this aircraft**, possession and emergency stop. Hardware-in-the-loop starts and stops are never covered by Allow all: their approval card has no Allow all button.
 
 ## Testing a program or a sequence with Copilot
 

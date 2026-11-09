@@ -4,7 +4,7 @@
 
 ANet Relay is a desktop ground control station for small drone fleets on a local Wi-Fi network, built for teams in which people and agents fly together. An operator can possess any aircraft with a gamepad or the keyboard while agents, language models and onboard programs fly the rest. When the operator lets go, control is relayed back. A built-in rigid-body simulator, collision volumes, a LAN arena and a leaderboard make the whole loop available without hardware.
 
-Current release: **0.5.3** · [Download](https://github.com/ANetResearch/ANet-Relay/releases/latest) · [Changelog](https://github.com/ANetResearch/ANet-Relay/blob/main/CHANGELOG.md) · [简体中文](Home-zh-CN)
+Current release: **0.5.4** · [Download](https://github.com/ANetResearch/ANet-Relay/releases/latest) · [Changelog](https://github.com/ANetResearch/ANet-Relay/blob/main/CHANGELOG.md) · [简体中文](Home-zh-CN)
 
 ## Start here
 
@@ -18,7 +18,8 @@ Current release: **0.5.3** · [Download](https://github.com/ANetResearch/ANet-Re
 | Write programs that fly at 50 Hz | [Onboard Programs](Onboard-Programs) · [Lab, Challenges and Duels](Lab-Challenges-and-Duels) |
 | Run a dogfight and a leaderboard | [Dogfights and Leaderboard](Dogfights-and-Leaderboard) · [LAN Arena](LAN-Arena) |
 | Understand the simulator | [Simulator and Physics](Simulator-and-Physics) · [Collisions and Rings](Collisions-and-Rings) |
-| Use PX4 or ArduPilot SITL, or compare simulators | [PX4 and ArduPilot SITL](PX4-and-ArduPilot-SITL) · [Simulators Compared](Simulators-Compared) |
+| Fly the real PX4 or ArduPilot firmware in simulation, or a PX4 board in the loop | [Firmware Twins and HITL](Firmware-Twins-and-HITL) |
+| Use your own PX4 or ArduPilot SITL, or compare simulators | [PX4 and ArduPilot SITL](PX4-and-ArduPilot-SITL) · [Simulators Compared](Simulators-Compared) |
 | Fix a problem | [Troubleshooting](Troubleshooting) · [FAQ](FAQ) |
 | Build or contribute | [Building from Source](Building-from-Source) |
 

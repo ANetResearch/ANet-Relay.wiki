@@ -10,6 +10,7 @@
 **Simulation**
 - [Simulator and Physics](Simulator-and-Physics)
 - [Collisions and Rings](Collisions-and-Rings)
+- [Firmware Twins and HITL](Firmware-Twins-and-HITL)
 - [PX4 and ArduPilot SITL](PX4-and-ArduPilot-SITL)
 - [Simulators Compared](Simulators-Compared)
 

@@ -2,6 +2,10 @@
 
 Run the real autopilot firmware in software-in-the-loop and fly it through Relay.
 
+> Since 0.5.4 Relay ships the official PX4 and ArduPilot SITL firmware and runs it against its own physics as a
+> **firmware twin** of a real aircraft, with no toolchain to install: see [Firmware Twins and HITL](Firmware-Twins-and-HITL).
+> This page covers connecting a SITL setup of your own, for example with Gazebo.
+
 Relay listens for MAVLink 2 on UDP 14550 (setting `listen_port`) and treats every source address that sends a
 heartbeat as an aircraft. A SITL instance is therefore an ordinary MAVLink aircraft to Relay: no code changes and no
 plug-in. Points to know first:

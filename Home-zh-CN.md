@@ -4,7 +4,7 @@
 
 ANet Relay 是面向局域网小型无人机编队的桌面地面站，为“人与 Agent 一起飞”的团队而设计。操作员可以随时用手柄或键盘接管任意一架飞机，其余飞机由 Agent、大模型和机载程序驾驶；操作员松手后，控制权交回原来的 Agent。内置的刚体仿真、碰撞体积、局域网竞技场和排行榜，让整个流程无需硬件即可运行。
 
-当前版本：**0.5.3** · [下载](https://github.com/ANetResearch/ANet-Relay/releases/latest) · [更新日志](https://github.com/ANetResearch/ANet-Relay/blob/main/CHANGELOG.md) · [English](Home)
+当前版本：**0.5.4** · [下载](https://github.com/ANetResearch/ANet-Relay/releases/latest) · [更新日志](https://github.com/ANetResearch/ANet-Relay/blob/main/CHANGELOG.md) · [English](Home)
 
 ## 快速开始
 
@@ -13,6 +13,16 @@ ANet Relay 是面向局域网小型无人机编队的桌面地面站，为“人
 3. 打开 **Copilot**（`Ctrl+J` / `⌘J`），在 **设置 → Copilot** 填好接口与密钥，然后说：
 
    > 开一场 6 机混战，4 架开火、2 架撞击。
+
+## 0.5.4 要点
+
+| 能力 | 说明 |
+|---|---|
+| 固件孪生 | 安装包内置官方 ArduCopter（4.3.8 至 4.7.2）与 PX4（1.14.4 至 1.17.0）SITL 固件：识别真机固件与版本、抓取参数生成孪生配置、一键启动孪生，真实固件在 Relay 的物理中锁步飞行；固件端口只绑本机回环（[固件孪生与硬件在环](Firmware-Twins-and-HITL)） |
+| 硬件在环（PX4） | USB 串口连接 PX4 飞控：完整备份参数，只改 `SYS_HITL` 与 `SYS_AUTOSTART`，以 Relay 的物理驱动真实飞控（电机由固件锁死），结束后写回、重启并逐项核对；Relay 中途退出时下次连接自动恢复 |
+| USB 串口链路 | 连接对话框新增“USB 串口”：列出可用串口（飞控优先），波特率自动识别，拔出后自动重连 |
+| 物理与特技 | 机型预设 `micro-120` / `small-250` / `large-450`；刚体触地，坠毁后弹跳、翻滚并停在最终姿态；快速模拟新增特技模式（可翻滚、倒飞），时间轴可选“特技” |
+| 复位模拟机 | 检查器、机队卡片菜单、命令面板与坠毁提示均可复位；手柄长按 Circle 也可复位已坠毁的模拟机 |
 
 ## 0.5.3 要点
 

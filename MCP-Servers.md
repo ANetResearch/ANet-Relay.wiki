@@ -4,9 +4,9 @@ Relay ships three MCP servers that speak stdio and use only the Python 3 standar
 
 | Server | File | Tools | Scope |
 |---|---|---|---|
-| Flight | `mcp/anet_relay_mcp.py` | 26 (18 at `sticks`) | Fleet status, claims, sticks, skills, sequences and their throttle tuning, stick timelines (`relay_timeline_*`), re-fly, stop |
+| Flight | `mcp/anet_relay_mcp.py` | 34 (26 at `sticks`) | Fleet status, claims, sticks, skills, sequences and their throttle tuning, stick timelines (`relay_timeline_*`), re-fly, stop, autopilot packs, firmware identification and firmware twins |
 | Device | `mcp/anet_relay_device_mcp.py` | 36 | Single motors, output channels, MAVLink messages, parameters, calibration, bench procedures |
-| Application | `mcp/anet_relay_app_mcp.py` | 65 | Operating Relay itself, onboard programs, challenges, duels, dogfights and the leaderboard |
+| Application | `mcp/anet_relay_app_mcp.py` | 67 | Operating Relay itself, onboard programs, challenges, duels, dogfights and the leaderboard, serial ports and hardware in the loop (`relay_hitl`) |
 
 At the agent flight level `sticks` the flight server lists only the tools that still work.
 

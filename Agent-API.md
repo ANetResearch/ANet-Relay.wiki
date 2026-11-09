@@ -50,7 +50,8 @@ For anything that must hold the aircraft steady, deploy an [onboard program](Onb
 
 | Area | Highlights |
 |---|---|
-| Fleet | Vehicles, telemetry, parameters, simulators (`POST /sims`), hover assist, airframe defects |
+| Fleet | Vehicles, telemetry, parameters, simulators (`POST /sims` with `engine: "relay"` or `"sitl"`), frames, hover assist, airframe defects |
+| Firmware twins and HITL | Autopilot packs, firmware identification, twin profiles, twin status, serial ports and links, hardware in the loop (`/vehicles/{id}/hitl`) |
 | Control | Sessions, claims, sticks, skills, sequences, re-fly, stop |
 | Device level | Any MAVLink message, parameters, command catalogue, single-motor tests, actuators, RC override, message rates, calibration, reboot, termination (confirm words) |
 | Application | Language, workspace, selection, network scan, settings, controllers, records, screenshots (needs **Allow agents to operate Relay**) |
