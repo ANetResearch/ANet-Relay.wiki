@@ -1,6 +1,6 @@
 # Dogfights and Leaderboard
 
-<img src="https://raw.githubusercontent.com/ANetResearch/ANet-Relay/main/docs/media/readme/fly-dogfight.gif" alt="The Fly stage during a dogfight: red voxel tracers, hits and a voxel explosion" width="100%" />
+<img src="https://raw.githubusercontent.com/ANetResearch/ANet-Relay/main/docs/media/readme/fly-dogfight.webp" alt="The Fly stage during a dogfight: red voxel tracers, hits and a voxel explosion" width="100%" />
 
 ## Start a dogfight
 
